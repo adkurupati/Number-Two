@@ -1,0 +1,7 @@
+.env
+secrets.h
+reports/
+*.pt
+__pycache__/
+.venv/
+.DS_Store

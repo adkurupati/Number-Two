@@ -1,0 +1,5 @@
+opencv-python
+paho-mqtt>=2.0
+python-dotenv
+requests
+ultralytics
