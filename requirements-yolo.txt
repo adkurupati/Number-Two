@@ -1,0 +1,3 @@
+# for real cameras, the sim doesn't need this
+-r requirements.txt
+ultralytics

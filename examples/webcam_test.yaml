@@ -1,4 +1,5 @@
 # Try it with just a laptop: Enter opens the door, the built-in webcam is the lawn.
+# Needs requirements-yolo.txt, since it looks for a real dog (a photo works).
 triggers:
   - type: keyboard
 

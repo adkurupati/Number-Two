@@ -3,4 +3,3 @@ paho-mqtt>=2.0
 python-dotenv
 pyyaml
 requests
-ultralytics

@@ -3,7 +3,10 @@
 
 class YoloDetector:
     def __init__(self, settings):
-        from ultralytics import YOLO  # slow import, tests don't need it
+        try:
+            from ultralytics import YOLO  # big install, the sim and tests don't need it
+        except ImportError:
+            raise SystemExit("YOLO isn't installed, run: pip install -r requirements-yolo.txt")
 
         self.model = YOLO(settings["model"])
         self.confidence = settings["confidence"]

@@ -33,8 +33,9 @@ and saves a picture with the spots circled.
 4. **The trip ends** when he's been gone for 20 seconds or the door opens again. The hub
    saves the picture, then ignores the door for 3 minutes since that's him coming back in.
 
-At night or in the rain nobody but the dog goes out, so the hub skips step 2. If it never
-sees him, it doesn't save anything.
+At night or in the rain nobody but the dog goes out, so the hub skips step 2. That's a guess
+on purpose: if it was a person, the camera runs for about a minute, never sees a dog, and
+nothing gets saved.
 
 ## Design decisions
 
@@ -95,10 +96,12 @@ link, and a MacBook.
 
 **Laptop**
 
-1. Copy `.env.example` to `.env` and add the camera link. Add your rough location if you want
+1. Run `pip install -r requirements-yolo.txt` in the same venv as the sim. This one is big,
+   since YOLO needs PyTorch.
+2. Copy `.env.example` to `.env` and add the camera link. Add your rough location if you want
    the rain check.
-2. Run `mosquitto -c mosquitto.conf`. It has no password, so keep it on your home network.
-3. Run `python main.py`. On a Mac, `caffeinate -i python main.py` keeps it from falling asleep.
+3. Run `mosquitto -c mosquitto.conf`. It has no password, so keep it on your home network.
+4. Run `python main.py`. On a Mac, `caffeinate -i python main.py` keeps it from falling asleep.
 
 The camera can't move once it's set up, because `radius_px` in `config.yaml` depends on the view.
 
@@ -116,3 +119,7 @@ The camera can't move once it's set up, because `radius_px` in `config.yaml` dep
 | Alert | saved picture, plus Telegram if you want it |
 
 `examples/` has a Zigbee door sensor, a web request, and a test that only needs a laptop webcam.
+
+## License
+
+[MIT](LICENSE)
