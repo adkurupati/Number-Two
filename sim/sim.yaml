@@ -1,0 +1,9 @@
+# What the sim changes from config.yaml. Everything else is the real settings.
+
+# Always wait for the door node, so the sim does the same thing day or night.
+skip_confirm:
+  night: null
+  rain: false
+
+camera:
+  source: fake

@@ -1,0 +1,8 @@
+# One trip outside: [seconds, x, y] on a 640x360 lawn. He walks in a straight
+# line between points and is only on camera from the first to the last.
+- [2, 0, 260]
+- [8, 300, 210]
+- [25, 302, 212]     # stops for 17 s, should be marked
+- [30, 460, 240]
+- [34, 462, 238]     # sniffs for 4 s, should not
+- [40, 640, 200]
