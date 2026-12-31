@@ -10,6 +10,7 @@ from pathlib import Path
 
 from numbertwo.config import load_config
 from numbertwo.hub import Hub
+from numbertwo.log import log, setup_logging
 from numbertwo.report import save_report
 from numbertwo.triggers import start_triggers
 
@@ -27,6 +28,7 @@ def main():
     if args.speed <= 0:
         parser.error("--speed has to be more than 0")
 
+    setup_logging()
     cfg = load_config(SIM_CONFIG)
     if not args.mqtt:
         cfg["triggers"] = [{"type": "keyboard"}]
@@ -35,11 +37,11 @@ def main():
     hub = Hub(cfg,
               open_camera=lambda: FakeCamera(speed=args.speed),
               detector=BrownDetector(),
-              notify=lambda path, text: print(text),
+              notify=lambda path, text: log.info(text),
               save=lambda frame, spots: save_report(frame, spots, "reports/sim"),
               clock=lambda: time.monotonic() * args.speed)
     start_triggers(cfg, hub)
-    print("ready")
+    log.info("ready")
     try:
         hub.run()
     except KeyboardInterrupt:

@@ -4,6 +4,8 @@ import os
 
 import requests
 
+from .log import log
+
 
 def telegram(path, text):
     token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
@@ -13,10 +15,10 @@ def telegram(path, text):
                               data={"chat_id": chat, "caption": text},
                               files={"photo": photo}, timeout=20)
         if not r.ok:
-            print("telegram failed:", r.status_code)
+            log.warning("telegram failed: %s", r.status_code)
     except requests.RequestException as e:
         # Only the type: the full message has the bot token in it.
-        print("telegram failed:", type(e).__name__)
+        log.warning("telegram failed: %s", type(e).__name__)
 
 
 def make_notifier(settings):

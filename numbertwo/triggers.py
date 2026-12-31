@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import paho.mqtt.client as mqtt
 
 from .adapters import DoorAdapter
+from .log import log
 
 
 class MqttListener:
@@ -38,7 +39,7 @@ class MqttListener:
         self.client.loop_start()
 
     def _on_connect(self, client, userdata, flags, reason_code, properties):
-        print("mqtt:", reason_code)
+        log.info("mqtt: %s", reason_code)
         for topic, _ in self.handlers:
             client.subscribe(topic)
 
@@ -86,7 +87,7 @@ def webhook_door(settings, hub):
 
     server = ThreadingHTTPServer((settings.get("host", "0.0.0.0"), settings.get("port", 8080)), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    print(f"webhook: listening on port {server.server_port}")
+    log.info("webhook: listening on port %d", server.server_port)
     return server
 
 
@@ -95,7 +96,7 @@ def keyboard_door(settings, hub):
         for _ in sys.stdin:
             hub.door_opened()
 
-    print("keyboard: press Enter to open the door")
+    log.info("keyboard: press Enter to open the door")
     threading.Thread(target=wait_for_enter, daemon=True).start()
 
 

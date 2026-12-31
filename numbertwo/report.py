@@ -5,6 +5,8 @@ from datetime import datetime
 
 import cv2
 
+from .log import log
+
 
 def save_report(frame, spots, folder="reports"):
     os.makedirs(folder, exist_ok=True)
@@ -16,5 +18,5 @@ def save_report(frame, spots, folder="reports"):
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
     path = os.path.join(folder, datetime.now().strftime("%Y%m%d-%H%M%S.jpg"))
     cv2.imwrite(path, frame)
-    print("saved", path, "with", len(spots), "spots")
+    log.info("saved %s with %d spot(s)", path, len(spots))
     return path

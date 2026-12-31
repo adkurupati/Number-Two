@@ -3,6 +3,8 @@
 import math
 from dataclasses import dataclass
 
+from .log import log
+
 
 @dataclass
 class Spot:
@@ -40,5 +42,5 @@ class DwellTracker:
             if self.min_s <= seconds <= self.max_s:
                 spot = Spot(*self._center(), seconds)
                 self.spots.append(spot)
-                print(f"spot at {spot.x:.0f},{spot.y:.0f} for {seconds:.0f}s")
+                log.info("spot at %.0f,%.0f for %.0fs", spot.x, spot.y, seconds)
         self.stop = []

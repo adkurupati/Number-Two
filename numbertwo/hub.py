@@ -11,6 +11,7 @@ import time
 
 from .conditions import only_the_dog
 from .dwell import DwellTracker
+from .log import log
 from .report import save_report
 
 
@@ -31,11 +32,11 @@ class Hub:
     # Called by the triggers, from their own threads.
 
     def door_opened(self):
-        print("door opened")
+        log.info("door opened")
         self.events.put("door")
 
     def confirmed(self):
-        print("confirmed")
+        log.info("confirmed")
         self.events.put("confirm")
 
     def run(self):
@@ -53,7 +54,7 @@ class Hub:
         if event == "confirm":
             return self.waiting_until is not None and now < self.waiting_until
         if self.ignore_until is not None and now < self.ignore_until:
-            print("ignoring door, just finished a trip")
+            log.info("ignoring door, just finished a trip")
             return False
         if self.cfg["confirm"]["type"] == "none" or self.only_dog(self.cfg["skip_confirm"]):
             return True
@@ -62,11 +63,11 @@ class Hub:
 
     def track(self):
         """Follow the dog until he's gone. Returns True if he was ever seen."""
-        print("starting camera")
+        log.info("starting camera")
         try:
             camera = self.open_camera()
         except ConnectionError as e:
-            print("CAMERA PROBLEM:", e)
+            log.error("camera problem: %s", e)
             return False
         d = self.cfg["dwell"]
         dwell = DwellTracker(d["radius_px"], d["min_s"], d["max_s"], d["lost_s"])
@@ -77,7 +78,7 @@ class Hub:
         dwell.finish()
 
         if last_frame is None:
-            print("never saw him, no report")
+            log.info("never saw him, no report")
             return False
         path = self.save(last_frame, dwell.spots)
         self.notify(path, f"{len(dwell.spots)} spot(s) to check")
@@ -94,12 +95,12 @@ class Hub:
         while True:
             frame, t = camera.read()
             if frame is None:
-                print("camera stopped")
+                log.warning("camera stopped")
                 break
 
             if self._door_opened_again():
                 if seen and t > 10:
-                    print("door opened again, he's coming in")
+                    log.info("door opened again, he's coming in")
                     break
                 if not seen:
                     last_seen = t  # maybe he's only coming out now, keep waiting
@@ -111,6 +112,8 @@ class Hub:
             position = self.detector.find(frame)
             dwell.update(t, position)
             if position:
+                if not seen:
+                    log.info("first saw him, %.1fs into the video", t)
                 seen = True
                 last_seen = t
 

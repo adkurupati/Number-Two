@@ -5,6 +5,8 @@ from datetime import datetime
 
 import requests
 
+from .log import log
+
 
 def is_night(hours, now=None):
     if not hours:
@@ -27,7 +29,7 @@ def is_raining():
         return r.json()["current"]["precipitation"] > 0
     except (requests.RequestException, ValueError, KeyError, TypeError) as e:
         # Only the type: the full message has the home location in it.
-        print("weather check failed, assuming no rain:", type(e).__name__)
+        log.warning("weather check failed, assuming no rain: %s", type(e).__name__)
         return False
 
 
