@@ -1,0 +1,11 @@
+# A store-bought Zigbee door sensor through Zigbee2MQTT, and no ESP32.
+# It sends {"contact": false} when the door is open.
+triggers:
+  - type: mqtt
+    topic: zigbee2mqtt/back_door
+    json_key: contact
+    open_values: [false]
+    closed_values: [true]
+
+confirm:
+  type: none

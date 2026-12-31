@@ -1,0 +1,10 @@
+# Anything that can send an HTTP request, like a phone shortcut or Home Assistant.
+# Set WEBHOOK_TOKEN in .env, then:
+#   curl -X POST -H "X-Token: your-token" http://hub-ip:8080/door
+# Home network only. Don't open this port to the internet.
+triggers:
+  - type: webhook
+    port: 8080
+
+confirm:
+  type: none

@@ -1,0 +1,57 @@
+# Every setting, filled in for my house. To use different devices, make your own
+# yaml with only the lines you want to change (see examples/) and pass --config.
+# Passwords and links go in .env, never here.
+
+# What can say "the door opened". Any number of these can run at once.
+#   mqtt      any sensor that publishes to MQTT (my ESP32, Zigbee, Home Assistant)
+#   webhook   anything that can send an HTTP request
+#   keyboard  press Enter, for testing
+triggers:
+  - type: mqtt
+    topic: home/backyard_door
+    open_values: ["open"]
+    closed_values: ["closed"]   # anything in neither list is ignored
+
+# Second opinion before the lawn camera starts.
+#   mqtt  wait for a message on this topic (my ESP32 saw something move)
+#   none  start tracking on every door open
+confirm:
+  type: mqtt
+  topic: numbertwo/dog_out
+  timeout_s: 90
+
+# When nobody but the dog goes out, so no second opinion needed.
+skip_confirm:
+  night: [22, 6]        # from 10pm to 6am, or null for never
+  rain: true            # needs HOME_LAT and HOME_LON in .env
+
+mqtt:
+  host: localhost
+  port: 1883
+
+camera:
+  source: ${WYZE_RTSP_URL}   # rtsp/http link, video file, or webcam number
+
+detector:
+  model: yolov8n.pt
+  animal: dog           # any animal YOLO knows, like cat
+  confidence: 0.4
+  every_n_frames: 3     # yolo on every frame can't keep up
+
+# Standing within radius_px for min_s to max_s counts as a spot.
+# Shorter is sniffing, longer is lying down.
+dwell:
+  radius_px: 40         # depends on where the camera is mounted
+  min_s: 8
+  max_s: 90
+  lost_s: 2
+
+tracking:
+  show_up_s: 60         # give up if he never appears
+  gone_s: 20            # trip is over once he's been out of view this long
+  max_s: 900
+  cooldown_s: 180       # after a trip, the next door open is him coming in
+
+# The picture is always saved to reports/. telegram also sends it to your phone.
+notify:
+  type: none            # none or telegram

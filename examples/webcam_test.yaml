@@ -1,0 +1,9 @@
+# Try it with just a laptop: Enter opens the door, the built-in webcam is the lawn.
+triggers:
+  - type: keyboard
+
+confirm:
+  type: none
+
+camera:
+  source: 0
